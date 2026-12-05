@@ -35,6 +35,33 @@ git clone https://github.com/dougui1118/dsh-ui-refresh.git
 
 > 包名之所以是 `@local/dsh-ui-refresh`，是因为它按「本地链接」方式开发，没有发布到 npm registry。安装时请按目录或链接引入，不要指望能在 npm 上搜到它。手动改 profile 属于进阶操作，改错会让 profile 加载失败；拿不准就用方式一。
 
+### 方式三：把下面的提示词交给 AI，让它代装
+
+不想自己动手的话，把整段复制给你正在用的 AI（DSH 里的 agent 最合适，它手里就有插件管理器工具）：
+
+```text
+请帮我安装一个 DeepSeek Harness（DSH）插件：dsh-ui-refresh
+仓库：https://github.com/dougui1118/dsh-ui-refresh
+
+按下面做，不要自由发挥：
+1. git clone 到固定的本地目录，例如 ~/dsh-plugins/dsh-ui-refresh。
+   不要克隆进 DSH 的安装目录，也不要放进 profile 目录。
+2. 用 DSH 自带的插件管理器安装这个目录：
+   调用 plugin_manager 工具，action=install_bundle，target=克隆目录的绝对路径。
+   - 不要手改 profile 的 package.json 或 cordis.patch.yml；
+   - 不要在 profile 目录里执行 pnpm install。
+3. 按工具返回值下结论，不要猜：
+   - application=applied 才算装好；
+   - 返回 restart-required，就告诉我需要重启 DSH 才生效；
+   - 返回 failed，或出现 pendingBuilds，就原样贴给我并停下，
+     不要自行批准任何构建脚本。
+4. 装完确认插件清单里出现 @local/dsh-ui-refresh，
+   并提醒我新开一个会话才能看到界面效果。
+5. 只做这一步，不要顺手改其它插件或我的配置。
+```
+
+> 这段提示词依赖 DSH 自带的插件管理器。如果你把它交给的是没有该工具的 AI（比如普通终端里的别的 agent），它会退化成手动路径：克隆 → DSH「插件」面板 →「添加插件」→ 选目录。提示词里特意写了「不要手改 profile」，就是防止它用错方式把你的 profile 改坏。
+
 ## 它改了什么
 
 - 重新绘制外围布局：内容卡片、工作区工具栏、侧边栏底部导航分组（插件 / 自动化任务 / 工作台 / 进入 AI / 更多）。
