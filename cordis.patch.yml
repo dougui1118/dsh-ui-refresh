@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-ui-refresh
+      name: '@local/dsh-ui-refresh'

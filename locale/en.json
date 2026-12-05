@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Interface refresh",
+    "description": "Consolidates sidebar destinations into a More menu in the Windows caption bar, puts conversation view tabs on the title row, and places the account identity in the caption bar."
+  }
+}
